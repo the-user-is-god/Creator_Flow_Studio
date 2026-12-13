@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project Documentation</title>
+    <!-- Marked.js to render Markdown files nicely in the browser -->
+    <script src="https://jsdelivr.net"></script>
+    <style>
+      :root {
+        --bg: #0d1117;
+        --surface: #161b22;
+        --border: #30363d;
+        --text: #c9d1d9;
+        --heading: #f0f6fc;
+        --accent: #58a6ff;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial,
+          sans-serif;
+        background-color: var(--bg);
+        color: var(--text);
+        display: flex;
+        min-height: 100vh;
+      }
+
+      /* Sidebar Navigation */
+      aside {
+        width: 260px;
+        background-color: var(--surface);
+        border-right: 1px solid var(--border);
+        padding: 24px 16px;
+        flex-shrink: 0;
+      }
+
+      aside h2 {
+        color: var(--heading);
+        font-size: 1.1rem;
+        margin-bottom: 16px;
+        padding-left: 8px;
+      }
+
+      nav ul {
+        list-style: none;
+      }
+
+      nav li {
+        margin-bottom: 6px;
+      }
+
+      nav a {
+        display: block;
+        padding: 8px 12px;
+        color: var(--text);
+        text-decoration: none;
+        border-radius: 6px;
+        font-size: 0.95rem;
+        transition:
+          background 0.15s,
+          color 0.15s;
+      }
+
+      nav a:hover,
+      nav a.active {
+        background-color: rgba(88, 166, 255, 0.15);
+        color: var(--accent);
+        font-weight: 500;
+      }
+
+      /* Main Content Area */
+      main {
+        flex: 1;
+        padding: 40px 48px;
+        max-width: 900px;
+        line-height: 1.6;
+      }
+
+      /* Basic Markdown Styling */
+      #content h1,
+      #content h2,
+      #content h3 {
+        color: var(--heading);
+        margin-top: 24px;
+        margin-bottom: 12px;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 6px;
+      }
+
+      #content h1 {
+        margin-top: 0;
+        font-size: 2rem;
+      }
+      #content p {
+        margin-bottom: 16px;
+      }
+      #content ul,
+      #content ol {
+        margin: 0 0 16px 24px;
+      }
+      #content code {
+        background: var(--surface);
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-family: ui-monospace, SFMono-Regular, monospace;
+        font-size: 0.9em;
+      }
+      #content pre {
+        background: var(--surface);
+        padding: 16px;
+        border-radius: 8px;
+        overflow-x: auto;
+        margin-bottom: 16px;
+        border: 1px solid var(--border);
+      }
+      #content pre code {
+        background: none;
+        padding: 0;
+      }
+      #content a {
+        color: var(--accent);
+      }
+      #content table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 16px;
+      }
+      #content th,
+      #content td {
+        border: 1px solid var(--border);
+        padding: 8px 12px;
+        text-align: left;
+      }
+
+      @media (max-width: 768px) {
+        body {
+          flex-direction: column;
+        }
+        aside {
+          width: 100%;
+          border-right: none;
+          border-bottom: 1px solid var(--border);
+        }
+        main {
+          padding: 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <aside>
+      <h2>Project Docs</h2>
+      <nav>
+        <ul id="doc-links">
+          <li>
+            <a href="#README.md" data-file="README.md">Overview (README)</a>
+          </li>
+          <li>
+            <a href="#ARCHITECTURE.md" data-file="ARCHITECTURE.md"
+              >Architecture</a
+            >
+          </li>
+          <li>
+            <a href="#PRD.md" data-file="PRD.md">Product Requirements (PRD)</a>
+          </li>
+          <li><a href="#SRS.md" data-file="SRS.md">Software Specs (SRS)</a></li>
+          <li><a href="#DATABASE.md" data-file="DATABASE.md">Database</a></li>
+          <li>
+            <a href="#BUSINESS_MODEL.md" data-file="BUSINESS_MODEL.md"
+              >Business Model</a
+            >
+          </li>
+          <li><a href="#ROADMAP.md" data-file="ROADMAP.md">Roadmap</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main>
+      <div id="content">Loading documentation...</div>
+    </main>
+
+    <script>
+      const contentDiv = document.getElementById("content");
+      const links = document.querySelectorAll("#doc-links a");
+
+      async function loadMarkdown(filename) {
+        // Update active link styling
+        links.forEach((link) => {
+          link.classList.toggle("active", link.dataset.file === filename);
+        });
+
+        try {
+          // Fetches relative to index.html inside the docs/ folder
+          const response = await fetch(`./${filename}`);
+          if (!response.ok) throw new Error(`Could not load ${filename}`);
+          const markdown = await response.text();
+          contentDiv.innerHTML = marked.parse(markdown);
+        } catch (err) {
+          contentDiv.innerHTML = `<p style="color: #f85149;">Error: ${err.message}</p>`;
+        }
+      }
+
+      // Handle navigation clicks
+      links.forEach((link) => {
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          const file = link.dataset.file;
+          window.location.hash = file;
+          loadMarkdown(file);
+        });
+      });
+
+      // Load initial file from URL hash or default to README.md
+      const initialFile = window.location.hash.replace("#", "") || "README.md";
+      loadMarkdown(initialFile);
+    </script>
+  </body>
+</html>
