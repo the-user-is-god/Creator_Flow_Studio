@@ -198,7 +198,7 @@
 
         try {
           // Fetches relative to index.html inside the docs/ folder
-          const response = await fetch(`./${filename}`);
+          const response = await fetch(`./docs/${filename}`);
           if (!response.ok) throw new Error(`Could not load ${filename}`);
           const markdown = await response.text();
           contentDiv.innerHTML = marked.parse(markdown);
