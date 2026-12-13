@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Project Documentation</title>
     <!-- Marked.js to render Markdown files nicely in the browser -->
-    <script src="https://jsdelivr.net"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <style>
       :root {
         --bg: #0d1117;
@@ -189,6 +189,13 @@
     <script>
       const contentDiv = document.getElementById("content");
       const links = document.querySelectorAll("#doc-links a");
+      const owner = "the-user-is-god";
+      const repo = "Creator_Flow_Studio";
+      const branch = "main";
+
+      function githubDocUrl(filename) {
+        return `https://github.com/${owner}/${repo}/blob/${branch}/docs/${filename}`;
+      }
 
       async function loadMarkdown(filename) {
         // Update active link styling
@@ -197,13 +204,20 @@
         });
 
         try {
+          if (typeof marked === "undefined") {
+            throw new Error("Markdown renderer not available");
+          }
+
           // Fetches relative to index.html inside the docs/ folder
           const response = await fetch(`./docs/${filename}`);
           if (!response.ok) throw new Error(`Could not load ${filename}`);
           const markdown = await response.text();
           contentDiv.innerHTML = marked.parse(markdown);
         } catch (err) {
-          contentDiv.innerHTML = `<p style="color: #f85149;">Error: ${err.message}</p>`;
+          contentDiv.innerHTML = `
+            <p style="color: #f85149; margin-bottom: 12px;">Could not render ${filename} here.</p>
+            <p><a href="${githubDocUrl(filename)}" target="_blank" rel="noopener noreferrer">Open ${filename} on GitHub</a></p>
+          `;
         }
       }
 
