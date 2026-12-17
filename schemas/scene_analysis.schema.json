@@ -1,0 +1,217 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.creatorflow.local/1.0.0/scene_analysis.schema.json",
+  "$defs": {
+    "Rational": {
+      "additionalProperties": false,
+      "description": "A frame rate or timebase such as 30000/1001.",
+      "properties": {
+        "num": {
+          "exclusiveMinimum": 0,
+          "title": "Num",
+          "type": "integer"
+        },
+        "den": {
+          "exclusiveMinimum": 0,
+          "title": "Den",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "num",
+        "den"
+      ],
+      "title": "Rational",
+      "type": "object"
+    },
+    "Scene": {
+      "additionalProperties": false,
+      "properties": {
+        "index": {
+          "minimum": 0,
+          "title": "Index",
+          "type": "integer"
+        },
+        "start_frame": {
+          "minimum": 0,
+          "title": "Start Frame",
+          "type": "integer"
+        },
+        "end_frame": {
+          "exclusiveMinimum": 0,
+          "title": "End Frame",
+          "type": "integer"
+        },
+        "shot_indices": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Shot Indices",
+          "type": "array"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "label_confidence": {
+          "default": 0.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Label Confidence",
+          "type": "number"
+        }
+      },
+      "required": [
+        "index",
+        "start_frame",
+        "end_frame"
+      ],
+      "title": "Scene",
+      "type": "object"
+    },
+    "Shot": {
+      "additionalProperties": false,
+      "properties": {
+        "index": {
+          "minimum": 0,
+          "title": "Index",
+          "type": "integer"
+        },
+        "start_frame": {
+          "minimum": 0,
+          "title": "Start Frame",
+          "type": "integer"
+        },
+        "end_frame": {
+          "exclusiveMinimum": 0,
+          "title": "End Frame",
+          "type": "integer"
+        },
+        "boundary_type": {
+          "default": "unknown",
+          "enum": [
+            "cut",
+            "fade",
+            "dissolve",
+            "wipe",
+            "unknown"
+          ],
+          "title": "Boundary Type",
+          "type": "string"
+        },
+        "boundary_confidence": {
+          "default": 0.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Boundary Confidence",
+          "type": "number"
+        },
+        "mean_luma": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mean Luma"
+        },
+        "motion_score": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Motion Score"
+        },
+        "face_count": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Face Count"
+        }
+      },
+      "required": [
+        "index",
+        "start_frame",
+        "end_frame"
+      ],
+      "title": "Shot",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "kind": {
+      "const": "scene_analysis",
+      "default": "scene_analysis",
+      "title": "Kind",
+      "type": "string"
+    },
+    "asset_id": {
+      "pattern": "^[a-z0-9][a-z0-9_-]{5,63}$",
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "frame_rate": {
+      "$ref": "#/$defs/Rational"
+    },
+    "detector": {
+      "title": "Detector",
+      "type": "string"
+    },
+    "shots": {
+      "items": {
+        "$ref": "#/$defs/Shot"
+      },
+      "title": "Shots",
+      "type": "array"
+    },
+    "scenes": {
+      "items": {
+        "$ref": "#/$defs/Scene"
+      },
+      "title": "Scenes",
+      "type": "array"
+    }
+  },
+  "required": [
+    "asset_id",
+    "frame_rate",
+    "detector",
+    "shots"
+  ],
+  "title": "SceneAnalysis",
+  "type": "object"
+}

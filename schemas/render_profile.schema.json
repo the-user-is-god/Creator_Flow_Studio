@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.creatorflow.local/1.0.0/render_profile.schema.json",
+  "$defs": {
+    "Rational": {
+      "additionalProperties": false,
+      "description": "A frame rate or timebase such as 30000/1001.",
+      "properties": {
+        "num": {
+          "exclusiveMinimum": 0,
+          "title": "Num",
+          "type": "integer"
+        },
+        "den": {
+          "exclusiveMinimum": 0,
+          "title": "Den",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "num",
+        "den"
+      ],
+      "title": "Rational",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "kind": {
+      "const": "render_profile",
+      "default": "render_profile",
+      "title": "Kind",
+      "type": "string"
+    },
+    "render_profile_id": {
+      "pattern": "^[a-z0-9][a-z0-9_-]{5,63}$",
+      "title": "Render Profile Id",
+      "type": "string"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "container": {
+      "const": "mp4",
+      "default": "mp4",
+      "title": "Container",
+      "type": "string"
+    },
+    "video_codec": {
+      "default": "h264",
+      "enum": [
+        "h264",
+        "h265"
+      ],
+      "title": "Video Codec",
+      "type": "string"
+    },
+    "preset": {
+      "default": "veryfast",
+      "enum": [
+        "ultrafast",
+        "veryfast",
+        "fast",
+        "medium",
+        "slow"
+      ],
+      "title": "Preset",
+      "type": "string"
+    },
+    "crf": {
+      "default": 20,
+      "maximum": 35,
+      "minimum": 14,
+      "title": "Crf",
+      "type": "integer"
+    },
+    "pix_fmt": {
+      "const": "yuv420p",
+      "default": "yuv420p",
+      "title": "Pix Fmt",
+      "type": "string"
+    },
+    "width": {
+      "exclusiveMinimum": 0,
+      "title": "Width",
+      "type": "integer"
+    },
+    "height": {
+      "exclusiveMinimum": 0,
+      "title": "Height",
+      "type": "integer"
+    },
+    "frame_rate": {
+      "$ref": "#/$defs/Rational"
+    },
+    "audio_codec": {
+      "const": "aac",
+      "default": "aac",
+      "title": "Audio Codec",
+      "type": "string"
+    },
+    "audio_bitrate_kbps": {
+      "default": 160,
+      "maximum": 320,
+      "minimum": 64,
+      "title": "Audio Bitrate Kbps",
+      "type": "integer"
+    },
+    "loudness_target_lufs": {
+      "anyOf": [
+        {
+          "maximum": -8,
+          "minimum": -30,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": -16.0,
+      "title": "Loudness Target Lufs"
+    },
+    "max_size_mb": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Max Size Mb"
+    },
+    "faststart": {
+      "default": true,
+      "title": "Faststart",
+      "type": "boolean"
+    },
+    "target_platform": {
+      "default": "generic",
+      "enum": [
+        "youtube",
+        "instagram",
+        "tiktok",
+        "facebook",
+        "generic"
+      ],
+      "title": "Target Platform",
+      "type": "string"
+    },
+    "is_preview": {
+      "default": false,
+      "title": "Is Preview",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "render_profile_id",
+    "name",
+    "width",
+    "height",
+    "frame_rate"
+  ],
+  "title": "RenderProfile",
+  "type": "object"
+}

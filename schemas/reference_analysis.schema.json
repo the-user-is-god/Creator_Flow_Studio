@@ -1,0 +1,324 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.creatorflow.local/1.0.0/reference_analysis.schema.json",
+  "$defs": {
+    "BoolEstimate": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "measured",
+            "estimated",
+            "unknown"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "confidence": {
+          "default": 0.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "observations": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Observations",
+          "type": "array"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "BoolEstimate",
+      "type": "object"
+    },
+    "LabelEstimate": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "measured",
+            "estimated",
+            "unknown"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "confidence": {
+          "default": 0.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "observations": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Observations",
+          "type": "array"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "LabelEstimate",
+      "type": "object"
+    },
+    "NumEstimate": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "measured",
+            "estimated",
+            "unknown"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "confidence": {
+          "default": 0.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "observations": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Observations",
+          "type": "array"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "NumEstimate",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "What could be OBSERVED in a flattened reference video. Each property is measured, estimated or unknown.",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "kind": {
+      "const": "reference_analysis",
+      "default": "reference_analysis",
+      "title": "Kind",
+      "type": "string"
+    },
+    "analysis_id": {
+      "pattern": "^[a-z0-9][a-z0-9_-]{5,63}$",
+      "title": "Analysis Id",
+      "type": "string"
+    },
+    "asset_id": {
+      "pattern": "^[a-z0-9][a-z0-9_-]{5,63}$",
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "analyzed_at": {
+      "format": "date-time",
+      "title": "Analyzed At",
+      "type": "string"
+    },
+    "tools": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Tools",
+      "type": "array"
+    },
+    "external_services_used": {
+      "items": {
+        "type": "string"
+      },
+      "title": "External Services Used",
+      "type": "array"
+    },
+    "duration_seconds": {
+      "exclusiveMinimum": 0,
+      "title": "Duration Seconds",
+      "type": "number"
+    },
+    "aspect_ratio": {
+      "$ref": "#/$defs/LabelEstimate"
+    },
+    "average_shot_seconds": {
+      "$ref": "#/$defs/NumEstimate"
+    },
+    "cuts_per_minute": {
+      "$ref": "#/$defs/NumEstimate"
+    },
+    "hook_duration_seconds": {
+      "$ref": "#/$defs/NumEstimate"
+    },
+    "zoom_events_per_minute": {
+      "$ref": "#/$defs/NumEstimate"
+    },
+    "zoom_intensity": {
+      "$ref": "#/$defs/NumEstimate"
+    },
+    "face_vertical_position": {
+      "$ref": "#/$defs/NumEstimate"
+    },
+    "caption_present": {
+      "$ref": "#/$defs/BoolEstimate"
+    },
+    "caption_position": {
+      "$ref": "#/$defs/LabelEstimate"
+    },
+    "caption_words_per_minute": {
+      "$ref": "#/$defs/NumEstimate"
+    },
+    "keyword_highlighting": {
+      "$ref": "#/$defs/BoolEstimate"
+    },
+    "text_overlay_ratio": {
+      "$ref": "#/$defs/NumEstimate"
+    },
+    "b_roll_ratio": {
+      "$ref": "#/$defs/NumEstimate"
+    },
+    "music_present": {
+      "$ref": "#/$defs/BoolEstimate"
+    },
+    "music_to_speech_db": {
+      "$ref": "#/$defs/NumEstimate"
+    },
+    "ducking_detected": {
+      "$ref": "#/$defs/BoolEstimate"
+    },
+    "integrated_loudness_lufs": {
+      "$ref": "#/$defs/NumEstimate"
+    },
+    "mean_luma": {
+      "$ref": "#/$defs/NumEstimate"
+    },
+    "contrast": {
+      "$ref": "#/$defs/NumEstimate"
+    },
+    "dominant_colors": {
+      "items": {
+        "pattern": "^#[0-9A-Fa-f]{6}$",
+        "type": "string"
+      },
+      "maxItems": 8,
+      "title": "Dominant Colors",
+      "type": "array"
+    },
+    "outro_seconds": {
+      "$ref": "#/$defs/NumEstimate"
+    },
+    "scene_analysis_ref": {
+      "anyOf": [
+        {
+          "pattern": "^[a-z0-9][a-z0-9_-]{5,63}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Scene Analysis Ref"
+    },
+    "not_observable": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Not Observable",
+      "type": "array"
+    }
+  },
+  "required": [
+    "analysis_id",
+    "asset_id",
+    "analyzed_at",
+    "tools",
+    "duration_seconds",
+    "aspect_ratio",
+    "average_shot_seconds",
+    "cuts_per_minute",
+    "hook_duration_seconds",
+    "zoom_events_per_minute",
+    "zoom_intensity",
+    "face_vertical_position",
+    "caption_present",
+    "caption_position",
+    "caption_words_per_minute",
+    "keyword_highlighting",
+    "text_overlay_ratio",
+    "b_roll_ratio",
+    "music_present",
+    "music_to_speech_db",
+    "ducking_detected",
+    "integrated_loudness_lufs",
+    "mean_luma",
+    "contrast",
+    "outro_seconds"
+  ],
+  "title": "ReferenceAnalysis",
+  "type": "object"
+}

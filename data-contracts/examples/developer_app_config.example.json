@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "developer_app_config",
+  "config_id": "devapp-google-1",
+  "platform": "youtube",
+  "integration_mode": "byo",
+  "client_id": "1234-example.apps.googleusercontent.com",
+  "client_secret_vault_ref": "cfs:youtube/devapp-google-1.client_secret",
+  "redirect_uri": "http://127.0.0.1:8788/oauth/google/callback",
+  "redirect_kind": "loopback",
+  "pkce": "required",
+  "pkce_challenge_encoding": "base64url_sha256",
+  "configured_scopes": [
+    "https://www.googleapis.com/auth/youtube.upload"
+  ],
+  "verification_status": "testing_mode",
+  "api_products": [
+    "youtube_data_v3"
+  ],
+  "version": 1,
+  "updated_at": "2026-12-15T09:30:00Z"
+}

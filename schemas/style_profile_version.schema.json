@@ -1,0 +1,822 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.creatorflow.local/1.0.0/style_profile_version.schema.json",
+  "$defs": {
+    "AudioRules": {
+      "additionalProperties": false,
+      "properties": {
+        "speech_priority": {
+          "default": true,
+          "title": "Speech Priority",
+          "type": "boolean"
+        },
+        "loudness_target_lufs": {
+          "default": -16.0,
+          "maximum": -8,
+          "minimum": -30,
+          "title": "Loudness Target Lufs",
+          "type": "number"
+        },
+        "music_level_db_below_speech": {
+          "default": 18.0,
+          "maximum": 40,
+          "minimum": 0,
+          "title": "Music Level Db Below Speech",
+          "type": "number"
+        },
+        "ducking_depth_db": {
+          "default": 12.0,
+          "maximum": 40,
+          "minimum": 0,
+          "title": "Ducking Depth Db",
+          "type": "number"
+        },
+        "ducking_attack_ms": {
+          "default": 80,
+          "maximum": 2000,
+          "minimum": 1,
+          "title": "Ducking Attack Ms",
+          "type": "integer"
+        },
+        "ducking_release_ms": {
+          "default": 400,
+          "maximum": 5000,
+          "minimum": 1,
+          "title": "Ducking Release Ms",
+          "type": "integer"
+        },
+        "sfx_on_transitions": {
+          "default": false,
+          "title": "Sfx On Transitions",
+          "type": "boolean"
+        }
+      },
+      "title": "AudioRules",
+      "type": "object"
+    },
+    "CanvasPrefs": {
+      "additionalProperties": false,
+      "properties": {
+        "aspect_ratio": {
+          "default": "9:16",
+          "enum": [
+            "9:16",
+            "1:1",
+            "4:5",
+            "16:9"
+          ],
+          "title": "Aspect Ratio",
+          "type": "string"
+        },
+        "width": {
+          "default": 1080,
+          "maximum": 7680,
+          "minimum": 240,
+          "title": "Width",
+          "type": "integer"
+        },
+        "height": {
+          "default": 1920,
+          "maximum": 7680,
+          "minimum": 240,
+          "title": "Height",
+          "type": "integer"
+        },
+        "frame_rate": {
+          "$ref": "#/$defs/Rational",
+          "default": {
+            "num": 30,
+            "den": 1
+          }
+        }
+      },
+      "title": "CanvasPrefs",
+      "type": "object"
+    },
+    "CaptionStyle": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": true,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "font_family": {
+          "default": "Inter",
+          "maxLength": 80,
+          "title": "Font Family",
+          "type": "string"
+        },
+        "font_size_pct": {
+          "default": 5.0,
+          "exclusiveMinimum": 0,
+          "maximum": 20,
+          "title": "Font Size Pct",
+          "type": "number"
+        },
+        "weight": {
+          "default": "bold",
+          "enum": [
+            "regular",
+            "bold",
+            "black"
+          ],
+          "title": "Weight",
+          "type": "string"
+        },
+        "color": {
+          "default": "#FFFFFF",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "title": "Color",
+          "type": "string"
+        },
+        "stroke_color": {
+          "default": "#000000",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "title": "Stroke Color",
+          "type": "string"
+        },
+        "stroke_px": {
+          "default": 4,
+          "maximum": 20,
+          "minimum": 0,
+          "title": "Stroke Px",
+          "type": "integer"
+        },
+        "position": {
+          "default": "lower_safe",
+          "enum": [
+            "top_safe",
+            "center",
+            "lower_safe",
+            "lower_third"
+          ],
+          "title": "Position",
+          "type": "string"
+        },
+        "max_words_per_line": {
+          "default": 4,
+          "maximum": 12,
+          "minimum": 1,
+          "title": "Max Words Per Line",
+          "type": "integer"
+        },
+        "max_lines": {
+          "default": 2,
+          "maximum": 4,
+          "minimum": 1,
+          "title": "Max Lines",
+          "type": "integer"
+        },
+        "highlight": {
+          "default": "current_word",
+          "enum": [
+            "none",
+            "current_word",
+            "keywords"
+          ],
+          "title": "Highlight",
+          "type": "string"
+        },
+        "highlight_color": {
+          "default": "#FFD400",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "title": "Highlight Color",
+          "type": "string"
+        },
+        "animation": {
+          "default": "pop",
+          "enum": [
+            "none",
+            "pop",
+            "fade",
+            "typewriter"
+          ],
+          "title": "Animation",
+          "type": "string"
+        }
+      },
+      "title": "CaptionStyle",
+      "type": "object"
+    },
+    "ColorRules": {
+      "additionalProperties": false,
+      "properties": {
+        "treatment": {
+          "default": "none",
+          "enum": [
+            "none",
+            "neutral_contrast",
+            "warm",
+            "cool",
+            "high_contrast",
+            "monochrome",
+            "lut"
+          ],
+          "title": "Treatment",
+          "type": "string"
+        },
+        "lut_asset_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z0-9][a-z0-9_-]{5,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lut Asset Id"
+        },
+        "intensity": {
+          "default": 1.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Intensity",
+          "type": "number"
+        }
+      },
+      "title": "ColorRules",
+      "type": "object"
+    },
+    "FramingRules": {
+      "additionalProperties": false,
+      "properties": {
+        "auto_reframe": {
+          "default": true,
+          "title": "Auto Reframe",
+          "type": "boolean"
+        },
+        "layout": {
+          "default": "full",
+          "enum": [
+            "full",
+            "split",
+            "blur",
+            "letterbox"
+          ],
+          "title": "Layout",
+          "type": "string"
+        },
+        "subject_position_y": {
+          "default": 0.4,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Subject Position Y",
+          "type": "number"
+        },
+        "face_tracking": {
+          "default": true,
+          "title": "Face Tracking",
+          "type": "boolean"
+        },
+        "speaker_aware": {
+          "default": false,
+          "title": "Speaker Aware",
+          "type": "boolean"
+        },
+        "min_hold_seconds": {
+          "default": 1.5,
+          "minimum": 0,
+          "title": "Min Hold Seconds",
+          "type": "number"
+        }
+      },
+      "title": "FramingRules",
+      "type": "object"
+    },
+    "GraphicsRules": {
+      "additionalProperties": false,
+      "properties": {
+        "lower_thirds": {
+          "default": false,
+          "title": "Lower Thirds",
+          "type": "boolean"
+        },
+        "callouts": {
+          "default": false,
+          "title": "Callouts",
+          "type": "boolean"
+        },
+        "progress_bar": {
+          "default": false,
+          "title": "Progress Bar",
+          "type": "boolean"
+        },
+        "watermark_asset_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z0-9][a-z0-9_-]{5,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Watermark Asset Id"
+        }
+      },
+      "title": "GraphicsRules",
+      "type": "object"
+    },
+    "IntroOutroRules": {
+      "additionalProperties": false,
+      "properties": {
+        "intro_seconds_max": {
+          "default": 1.0,
+          "maximum": 10,
+          "minimum": 0,
+          "title": "Intro Seconds Max",
+          "type": "number"
+        },
+        "outro_seconds": {
+          "default": 0.0,
+          "maximum": 15,
+          "minimum": 0,
+          "title": "Outro Seconds",
+          "type": "number"
+        },
+        "outro_text": {
+          "anyOf": [
+            {
+              "maxLength": 120,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Outro Text"
+        }
+      },
+      "title": "IntroOutroRules",
+      "type": "object"
+    },
+    "MotionRules": {
+      "additionalProperties": false,
+      "properties": {
+        "punch_in_zoom": {
+          "default": false,
+          "title": "Punch In Zoom",
+          "type": "boolean"
+        },
+        "zoom_max_scale": {
+          "default": 1.15,
+          "maximum": 2.0,
+          "minimum": 1.0,
+          "title": "Zoom Max Scale",
+          "type": "number"
+        },
+        "zoom_events_per_minute": {
+          "default": 0.0,
+          "maximum": 30,
+          "minimum": 0,
+          "title": "Zoom Events Per Minute",
+          "type": "number"
+        }
+      },
+      "title": "MotionRules",
+      "type": "object"
+    },
+    "PacingRules": {
+      "additionalProperties": false,
+      "properties": {
+        "shot_seconds_min": {
+          "default": 1.0,
+          "exclusiveMinimum": 0,
+          "title": "Shot Seconds Min",
+          "type": "number"
+        },
+        "shot_seconds_max": {
+          "default": 3.5,
+          "exclusiveMinimum": 0,
+          "title": "Shot Seconds Max",
+          "type": "number"
+        },
+        "hook_window_seconds": {
+          "default": 2.0,
+          "maximum": 15,
+          "minimum": 0,
+          "title": "Hook Window Seconds",
+          "type": "number"
+        },
+        "max_silence_seconds": {
+          "default": 0.6,
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Max Silence Seconds",
+          "type": "number"
+        },
+        "remove_filler_words": {
+          "default": false,
+          "title": "Remove Filler Words",
+          "type": "boolean"
+        }
+      },
+      "title": "PacingRules",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "enum": [
+            "reference_analysis",
+            "user",
+            "default",
+            "ai_suggestion"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "confidence": {
+          "default": 1.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "analysis_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z0-9][a-z0-9_-]{5,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Analysis Id"
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "Rational": {
+      "additionalProperties": false,
+      "description": "A frame rate or timebase such as 30000/1001.",
+      "properties": {
+        "num": {
+          "exclusiveMinimum": 0,
+          "title": "Num",
+          "type": "integer"
+        },
+        "den": {
+          "exclusiveMinimum": 0,
+          "title": "Den",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "num",
+        "den"
+      ],
+      "title": "Rational",
+      "type": "object"
+    },
+    "StyleConstraints": {
+      "additionalProperties": false,
+      "properties": {
+        "avoid": {
+          "default": [],
+          "items": {
+            "enum": [
+              "watermarks",
+              "clipped_captions",
+              "jump_cut_in_sentence",
+              "flashing_effects",
+              "loud_music"
+            ],
+            "type": "string"
+          },
+          "title": "Avoid",
+          "type": "array"
+        },
+        "max_effects_per_clip": {
+          "default": 3,
+          "maximum": 10,
+          "minimum": 0,
+          "title": "Max Effects Per Clip",
+          "type": "integer"
+        }
+      },
+      "title": "StyleConstraints",
+      "type": "object"
+    },
+    "StyleProfile": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0",
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "style_profile",
+          "default": "style_profile",
+          "title": "Kind",
+          "type": "string"
+        },
+        "profile_id": {
+          "pattern": "^[a-z0-9][a-z0-9_-]{5,63}$",
+          "title": "Profile Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "maxLength": 1000,
+          "title": "Description",
+          "type": "string"
+        },
+        "source_reference_ids": {
+          "items": {
+            "pattern": "^[a-z0-9][a-z0-9_-]{5,63}$",
+            "type": "string"
+          },
+          "title": "Source Reference Ids",
+          "type": "array"
+        },
+        "channel_account_ids": {
+          "items": {
+            "pattern": "^[a-z0-9][a-z0-9_-]{5,63}$",
+            "type": "string"
+          },
+          "title": "Channel Account Ids",
+          "type": "array"
+        },
+        "canvas": {
+          "$ref": "#/$defs/CanvasPrefs",
+          "default": {
+            "aspect_ratio": "9:16",
+            "width": 1080,
+            "height": 1920,
+            "frame_rate": {
+              "den": 1,
+              "num": 30
+            }
+          }
+        },
+        "pacing": {
+          "$ref": "#/$defs/PacingRules",
+          "default": {
+            "shot_seconds_min": 1.0,
+            "shot_seconds_max": 3.5,
+            "hook_window_seconds": 2.0,
+            "max_silence_seconds": 0.6,
+            "remove_filler_words": false
+          }
+        },
+        "framing": {
+          "$ref": "#/$defs/FramingRules",
+          "default": {
+            "auto_reframe": true,
+            "layout": "full",
+            "subject_position_y": 0.4,
+            "face_tracking": true,
+            "speaker_aware": false,
+            "min_hold_seconds": 1.5
+          }
+        },
+        "captions": {
+          "$ref": "#/$defs/CaptionStyle",
+          "default": {
+            "enabled": true,
+            "font_family": "Inter",
+            "font_size_pct": 5.0,
+            "weight": "bold",
+            "color": "#FFFFFF",
+            "stroke_color": "#000000",
+            "stroke_px": 4,
+            "position": "lower_safe",
+            "max_words_per_line": 4,
+            "max_lines": 2,
+            "highlight": "current_word",
+            "highlight_color": "#FFD400",
+            "animation": "pop"
+          }
+        },
+        "transitions": {
+          "$ref": "#/$defs/TransitionRules",
+          "default": {
+            "preferred": [
+              "cut"
+            ],
+            "frequency": "low",
+            "duration_frames": 6
+          }
+        },
+        "audio": {
+          "$ref": "#/$defs/AudioRules",
+          "default": {
+            "speech_priority": true,
+            "loudness_target_lufs": -16.0,
+            "music_level_db_below_speech": 18.0,
+            "ducking_depth_db": 12.0,
+            "ducking_attack_ms": 80,
+            "ducking_release_ms": 400,
+            "sfx_on_transitions": false
+          }
+        },
+        "graphics": {
+          "$ref": "#/$defs/GraphicsRules",
+          "default": {
+            "lower_thirds": false,
+            "callouts": false,
+            "progress_bar": false,
+            "watermark_asset_id": null
+          }
+        },
+        "color": {
+          "$ref": "#/$defs/ColorRules",
+          "default": {
+            "treatment": "none",
+            "lut_asset_id": null,
+            "intensity": 1.0
+          }
+        },
+        "motion": {
+          "$ref": "#/$defs/MotionRules",
+          "default": {
+            "punch_in_zoom": false,
+            "zoom_max_scale": 1.15,
+            "zoom_events_per_minute": 0.0
+          }
+        },
+        "intro_outro": {
+          "$ref": "#/$defs/IntroOutroRules",
+          "default": {
+            "intro_seconds_max": 1.0,
+            "outro_seconds": 0.0,
+            "outro_text": null
+          }
+        },
+        "constraints": {
+          "$ref": "#/$defs/StyleConstraints",
+          "default": {
+            "avoid": [],
+            "max_effects_per_clip": 3
+          }
+        },
+        "field_provenance": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Provenance"
+          },
+          "title": "Field Provenance",
+          "type": "object"
+        }
+      },
+      "required": [
+        "profile_id",
+        "name"
+      ],
+      "title": "StyleProfile",
+      "type": "object"
+    },
+    "TransitionRules": {
+      "additionalProperties": false,
+      "properties": {
+        "preferred": {
+          "default": [
+            "cut"
+          ],
+          "items": {
+            "enum": [
+              "cut",
+              "crossfade",
+              "fade_black",
+              "slide_left",
+              "slide_right",
+              "zoom"
+            ],
+            "type": "string"
+          },
+          "title": "Preferred",
+          "type": "array"
+        },
+        "frequency": {
+          "default": "low",
+          "enum": [
+            "none",
+            "low",
+            "medium",
+            "high"
+          ],
+          "title": "Frequency",
+          "type": "string"
+        },
+        "duration_frames": {
+          "default": 6,
+          "maximum": 60,
+          "minimum": 1,
+          "title": "Duration Frames",
+          "type": "integer"
+        }
+      },
+      "title": "TransitionRules",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "kind": {
+      "const": "style_profile_version",
+      "default": "style_profile_version",
+      "title": "Kind",
+      "type": "string"
+    },
+    "profile_id": {
+      "pattern": "^[a-z0-9][a-z0-9_-]{5,63}$",
+      "title": "Profile Id",
+      "type": "string"
+    },
+    "version": {
+      "minimum": 1,
+      "title": "Version",
+      "type": "integer"
+    },
+    "parent_version": {
+      "anyOf": [
+        {
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Parent Version"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "created_by": {
+      "enum": [
+        "analysis",
+        "user",
+        "rollback",
+        "import"
+      ],
+      "title": "Created By",
+      "type": "string"
+    },
+    "change_summary": {
+      "maxLength": 500,
+      "title": "Change Summary",
+      "type": "string"
+    },
+    "user_approved": {
+      "default": false,
+      "title": "User Approved",
+      "type": "boolean"
+    },
+    "rolled_back_to": {
+      "anyOf": [
+        {
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Rolled Back To"
+    },
+    "profile": {
+      "$ref": "#/$defs/StyleProfile"
+    }
+  },
+  "required": [
+    "profile_id",
+    "version",
+    "created_at",
+    "created_by",
+    "change_summary",
+    "profile"
+  ],
+  "title": "StyleProfileVersion",
+  "type": "object"
+}

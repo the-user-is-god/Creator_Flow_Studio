@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "render_profile",
+  "render_profile_id": "rp-shorts-1080",
+  "name": "Shorts 1080x1920 30fps",
+  "container": "mp4",
+  "video_codec": "h264",
+  "preset": "veryfast",
+  "crf": 20,
+  "pix_fmt": "yuv420p",
+  "width": 1080,
+  "height": 1920,
+  "frame_rate": {
+    "num": 30,
+    "den": 1
+  },
+  "audio_codec": "aac",
+  "audio_bitrate_kbps": 160,
+  "loudness_target_lufs": -16.0,
+  "max_size_mb": 256,
+  "faststart": true,
+  "target_platform": "youtube",
+  "is_preview": false
+}

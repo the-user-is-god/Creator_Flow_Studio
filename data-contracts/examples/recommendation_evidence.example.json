@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "recommendation_evidence",
+  "evidence_id": "ev-0001",
+  "evidence_type": "cohort_comparison",
+  "platform": "youtube",
+  "metric_name": "views",
+  "window": "7d",
+  "group_a": "question-led openings",
+  "group_b": "statement-led openings",
+  "n_a": 9,
+  "n_b": 9,
+  "statistic": "median",
+  "value_a": 2100.0,
+  "value_b": 1450.0,
+  "interval_low": -120.0,
+  "interval_high": 1300.0,
+  "date_range_start": "2026-09-16T00:00:00Z",
+  "date_range_end": "2026-12-15T09:30:00Z",
+  "content_ids": [
+    "content-0001"
+  ],
+  "excluded_outliers": 1
+}

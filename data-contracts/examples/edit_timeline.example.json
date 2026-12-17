@@ -1,0 +1,287 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "edit_timeline",
+  "timeline_id": "tl-0001",
+  "frame_rate": {
+    "num": 30,
+    "den": 1
+  },
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "background": "#000000"
+  },
+  "duration_frames": 450,
+  "assets": [
+    {
+      "asset_id": "asset-src-0001",
+      "media_kind": "video",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "duration": {
+        "value": 324000000,
+        "scale": 90000
+      },
+      "width": 1920,
+      "height": 1080,
+      "has_audio": true
+    },
+    {
+      "asset_id": "asset-music-0001",
+      "media_kind": "audio",
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "duration": {
+        "value": 10800000,
+        "scale": 90000
+      },
+      "has_audio": false
+    }
+  ],
+  "tracks": [
+    {
+      "track_id": "trk-v0",
+      "type": "video",
+      "index": 0,
+      "name": "",
+      "muted": false,
+      "clips": [
+        {
+          "clip_type": "media",
+          "clip_id": "clip-v-0001",
+          "asset_id": "asset-src-0001",
+          "source_in": {
+            "value": 67878000,
+            "scale": 90000
+          },
+          "source_out": {
+            "value": 69228000,
+            "scale": 90000
+          },
+          "timeline_start": 0,
+          "duration_frames": 450,
+          "speed": {
+            "num": 1,
+            "den": 1
+          },
+          "transform": {
+            "fit": "fill",
+            "crop": {
+              "x": 656,
+              "y": 0,
+              "w": 608,
+              "h": 1080
+            },
+            "scale": 1.0,
+            "position_x": 0.0,
+            "position_y": 0.0,
+            "rotation_deg": 0.0,
+            "opacity": 1.0
+          },
+          "effects": [
+            {
+              "type": "color",
+              "brightness": 0.0,
+              "contrast": 1.08,
+              "saturation": 1.05,
+              "gamma": 1.0
+            }
+          ],
+          "keyframes": [
+            {
+              "property": "scale",
+              "frame": 0,
+              "value": 1.0,
+              "easing": "ease_in_out"
+            },
+            {
+              "property": "scale",
+              "frame": 30,
+              "value": 1.12,
+              "easing": "ease_in_out"
+            }
+          ],
+          "decision_ids": [
+            "dec-0001"
+          ]
+        }
+      ]
+    },
+    {
+      "track_id": "trk-a0",
+      "type": "audio",
+      "index": 0,
+      "name": "",
+      "muted": false,
+      "clips": [
+        {
+          "clip_type": "media",
+          "clip_id": "clip-a-0001",
+          "asset_id": "asset-src-0001",
+          "source_in": {
+            "value": 67878000,
+            "scale": 90000
+          },
+          "source_out": {
+            "value": 69228000,
+            "scale": 90000
+          },
+          "timeline_start": 0,
+          "duration_frames": 450,
+          "speed": {
+            "num": 1,
+            "den": 1
+          },
+          "transform": {
+            "fit": "fill",
+            "scale": 1.0,
+            "position_x": 0.0,
+            "position_y": 0.0,
+            "rotation_deg": 0.0,
+            "opacity": 1.0
+          },
+          "audio": {
+            "role": "speech",
+            "gain_db": 0.0,
+            "fade_in_frames": 0,
+            "fade_out_frames": 6,
+            "normalize_lufs": -16.0,
+            "mute": false
+          },
+          "effects": [],
+          "keyframes": [],
+          "decision_ids": []
+        }
+      ]
+    },
+    {
+      "track_id": "trk-a1",
+      "type": "audio",
+      "index": 1,
+      "name": "",
+      "muted": false,
+      "clips": [
+        {
+          "clip_type": "media",
+          "clip_id": "clip-a-0002",
+          "asset_id": "asset-music-0001",
+          "source_in": {
+            "value": 0,
+            "scale": 90000
+          },
+          "source_out": {
+            "value": 1350000,
+            "scale": 90000
+          },
+          "timeline_start": 0,
+          "duration_frames": 450,
+          "speed": {
+            "num": 1,
+            "den": 1
+          },
+          "transform": {
+            "fit": "fill",
+            "scale": 1.0,
+            "position_x": 0.0,
+            "position_y": 0.0,
+            "rotation_deg": 0.0,
+            "opacity": 1.0
+          },
+          "audio": {
+            "role": "music",
+            "gain_db": -18.0,
+            "fade_in_frames": 15,
+            "fade_out_frames": 30,
+            "ducking": {
+              "under_roles": [
+                "speech"
+              ],
+              "depth_db": 12.0,
+              "attack_ms": 80,
+              "release_ms": 400
+            },
+            "mute": false
+          },
+          "effects": [],
+          "keyframes": [],
+          "decision_ids": []
+        }
+      ]
+    },
+    {
+      "track_id": "trk-c0",
+      "type": "caption",
+      "index": 0,
+      "name": "",
+      "muted": false,
+      "clips": [
+        {
+          "clip_type": "caption",
+          "clip_id": "clip-c-0001",
+          "timeline_start": 0,
+          "duration_frames": 60,
+          "words": [
+            {
+              "text": "Most",
+              "start_frame": 0,
+              "end_frame": 9,
+              "emphasized": false
+            },
+            {
+              "text": "people",
+              "start_frame": 9,
+              "end_frame": 21,
+              "emphasized": true
+            },
+            {
+              "text": "get",
+              "start_frame": 21,
+              "end_frame": 27,
+              "emphasized": false
+            },
+            {
+              "text": "this",
+              "start_frame": 27,
+              "end_frame": 34,
+              "emphasized": false
+            },
+            {
+              "text": "wrong.",
+              "start_frame": 34,
+              "end_frame": 51,
+              "emphasized": true
+            }
+          ],
+          "decision_ids": [
+            "dec-0002"
+          ]
+        }
+      ]
+    },
+    {
+      "track_id": "trk-o0",
+      "type": "overlay",
+      "index": 0,
+      "name": "",
+      "muted": false,
+      "clips": [
+        {
+          "clip_type": "graphic",
+          "clip_id": "clip-g-0001",
+          "graphic": "lower_third",
+          "text": "Dr. Example, nutrition scientist",
+          "timeline_start": 60,
+          "duration_frames": 90,
+          "transform": {
+            "fit": "fill",
+            "scale": 1.0,
+            "position_x": 0.0,
+            "position_y": 0.0,
+            "rotation_deg": 0.0,
+            "opacity": 1.0
+          },
+          "animation": "fade",
+          "decision_ids": []
+        }
+      ]
+    }
+  ]
+}

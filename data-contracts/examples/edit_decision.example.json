@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "edit_decision",
+  "decision_id": "dec-0001",
+  "type": "reframe",
+  "source": "rule",
+  "clip_ids": [
+    "clip-v-0001"
+  ],
+  "rationale": "Face centred at x=0.5 of source; 9:16 crop around tracked face.",
+  "confidence": 0.8,
+  "evidence": [
+    "shot:0",
+    "style:/framing/face_tracking"
+  ]
+}

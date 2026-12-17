@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "social_account_capability",
+  "account_id": "acct-0000001",
+  "platform": "tiktok",
+  "operation": "publish_video",
+  "status": "app_review_required",
+  "reason": "Content Posting API access has not been approved for this app; posts would be restricted to private.",
+  "required_scopes": [
+    "video.publish"
+  ],
+  "granted_scopes": [],
+  "missing_scopes": [
+    "video.publish"
+  ],
+  "privacy_options": [
+    "self_only"
+  ],
+  "allowed_aspect_ratios": [],
+  "checked_at": "2026-12-15T09:30:00Z",
+  "evidence": "static_rule"
+}

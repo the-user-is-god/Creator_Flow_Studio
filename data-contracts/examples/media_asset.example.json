@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "media_asset",
+  "asset_id": "asset-src-0001",
+  "media_kind": "video",
+  "role": "source",
+  "file_path": "media/sources/episode-12.mp4",
+  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "size_bytes": 2400000000,
+  "original_filename": "episode 12.mp4",
+  "imported_at": "2026-12-15T09:30:00Z",
+  "immutable": true,
+  "probe_id": "probe-0001",
+  "rights_declared": true,
+  "tags": []
+}

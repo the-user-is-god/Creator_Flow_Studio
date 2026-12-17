@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "clip_candidate",
+  "candidate_id": "cand-0001",
+  "analysis_id": "clipan-0001",
+  "source_asset_id": "asset-src-0001",
+  "source_start": {
+    "value": 67878000,
+    "scale": 90000
+  },
+  "source_end": {
+    "value": 69228000,
+    "scale": 90000
+  },
+  "transcript_segment_range": [
+    14,
+    19
+  ],
+  "starts_on_sentence_boundary": true,
+  "ends_on_sentence_boundary": true,
+  "title": "Most people get this wrong",
+  "hook_text": "",
+  "scores": [
+    {
+      "dimension": "hook_strength",
+      "value": 0.82,
+      "weight": 0.25,
+      "method": "model",
+      "confidence": 0.6,
+      "rationale": "Opens with a contrarian claim.",
+      "evidence": []
+    },
+    {
+      "dimension": "context_completeness",
+      "value": 0.7,
+      "weight": 0.25,
+      "method": "model",
+      "confidence": 0.5,
+      "rationale": "",
+      "evidence": []
+    },
+    {
+      "dimension": "payoff",
+      "value": 0.6,
+      "weight": 0.2,
+      "method": "model",
+      "confidence": 0.5,
+      "rationale": "",
+      "evidence": []
+    },
+    {
+      "dimension": "transcript_clarity",
+      "value": 0.9,
+      "weight": 0.1,
+      "method": "measured",
+      "confidence": 0.5,
+      "rationale": "",
+      "evidence": []
+    },
+    {
+      "dimension": "duration_suitability",
+      "value": 1.0,
+      "weight": 0.1,
+      "method": "measured",
+      "confidence": 0.5,
+      "rationale": "",
+      "evidence": []
+    },
+    {
+      "dimension": "channel_history",
+      "value": 0.5,
+      "weight": 0.1,
+      "method": "historical",
+      "confidence": 0.2,
+      "rationale": "Only 6 comparable past clips; weak signal.",
+      "evidence": []
+    }
+  ],
+  "total_score": 0.74,
+  "rank": 1,
+  "status": "proposed",
+  "user_adjusted_bounds": false,
+  "platform_fit": [
+    {
+      "platform": "youtube",
+      "fits": true,
+      "reason": ""
+    },
+    {
+      "platform": "tiktok",
+      "fits": true,
+      "reason": ""
+    }
+  ],
+  "created_at": "2026-12-15T09:30:00Z",
+  "notes": ""
+}

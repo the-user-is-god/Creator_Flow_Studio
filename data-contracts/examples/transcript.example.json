@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "transcript",
+  "transcript_id": "tr-0001",
+  "asset_id": "asset-src-0001",
+  "language": "en",
+  "engine": "faster-whisper:base",
+  "engine_location": "local",
+  "created_at": "2026-12-15T09:30:00Z",
+  "speakers": [],
+  "segments": [
+    {
+      "index": 14,
+      "start_ms": 754200,
+      "end_ms": 755900,
+      "text": "Most people get this wrong.",
+      "words": [
+        {
+          "text": "Most",
+          "start_ms": 754200,
+          "end_ms": 754500,
+          "confidence": 0.98
+        },
+        {
+          "text": "people",
+          "start_ms": 754500,
+          "end_ms": 754900
+        },
+        {
+          "text": "get",
+          "start_ms": 754900,
+          "end_ms": 755100
+        },
+        {
+          "text": "this",
+          "start_ms": 755100,
+          "end_ms": 755400
+        },
+        {
+          "text": "wrong.",
+          "start_ms": 755400,
+          "end_ms": 755900
+        }
+      ],
+      "is_sentence_end": true
+    }
+  ]
+}

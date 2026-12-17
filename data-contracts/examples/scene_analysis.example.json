@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "scene_analysis",
+  "asset_id": "asset-src-0001",
+  "frame_rate": {
+    "num": 30,
+    "den": 1
+  },
+  "detector": "content-detector",
+  "shots": [
+    {
+      "index": 0,
+      "start_frame": 0,
+      "end_frame": 240,
+      "boundary_type": "cut",
+      "boundary_confidence": 0.9,
+      "face_count": 1
+    }
+  ],
+  "scenes": [
+    {
+      "index": 0,
+      "start_frame": 0,
+      "end_frame": 240,
+      "shot_indices": [
+        0
+      ],
+      "label_confidence": 0.0
+    }
+  ]
+}

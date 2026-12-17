@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "media_probe",
+  "probed_at": "2026-12-15T09:30:00Z",
+  "probe_tool": "ffprobe 6.1.1",
+  "container": "mov,mp4,m4a,3gp,3g2,mj2",
+  "duration_seconds": 3600.0,
+  "size_bytes": 2400000000,
+  "streams": [
+    {
+      "index": 0,
+      "type": "video",
+      "codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "frame_rate": {
+        "num": 30,
+        "den": 1
+      },
+      "pix_fmt": "yuv420p",
+      "rotation_deg": 0
+    },
+    {
+      "index": 1,
+      "type": "audio",
+      "codec": "aac",
+      "rotation_deg": 0,
+      "sample_rate_hz": 48000,
+      "channels": 2
+    }
+  ],
+  "variable_frame_rate": false,
+  "has_audio": true,
+  "has_video": true
+}

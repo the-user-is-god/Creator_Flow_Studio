@@ -1,0 +1,237 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.creatorflow.local/1.0.0/render_artifact.schema.json",
+  "$defs": {
+    "Rational": {
+      "additionalProperties": false,
+      "description": "A frame rate or timebase such as 30000/1001.",
+      "properties": {
+        "num": {
+          "exclusiveMinimum": 0,
+          "title": "Num",
+          "type": "integer"
+        },
+        "den": {
+          "exclusiveMinimum": 0,
+          "title": "Den",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "num",
+        "den"
+      ],
+      "title": "Rational",
+      "type": "object"
+    },
+    "RendererInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "const": "ffmpeg",
+          "title": "Name",
+          "type": "string"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        },
+        "ffmpeg_build": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ffmpeg Build"
+        }
+      },
+      "required": [
+        "name",
+        "version"
+      ],
+      "title": "RendererInfo",
+      "type": "object"
+    },
+    "StyleProfileRef": {
+      "additionalProperties": false,
+      "properties": {
+        "profile_id": {
+          "pattern": "^[a-z0-9][a-z0-9_-]{5,63}$",
+          "title": "Profile Id",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "profile_id",
+        "version"
+      ],
+      "title": "StyleProfileRef",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "kind": {
+      "const": "render_artifact",
+      "default": "render_artifact",
+      "title": "Kind",
+      "type": "string"
+    },
+    "artifact_id": {
+      "pattern": "^[a-z0-9][a-z0-9_-]{5,63}$",
+      "title": "Artifact Id",
+      "type": "string"
+    },
+    "project_id": {
+      "pattern": "^[a-z0-9][a-z0-9_-]{5,63}$",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "project_version": {
+      "minimum": 1,
+      "title": "Project Version",
+      "type": "integer"
+    },
+    "render_profile_id": {
+      "pattern": "^[a-z0-9][a-z0-9_-]{5,63}$",
+      "title": "Render Profile Id",
+      "type": "string"
+    },
+    "job_id": {
+      "pattern": "^[a-z0-9][a-z0-9_-]{5,63}$",
+      "title": "Job Id",
+      "type": "string"
+    },
+    "file_path": {
+      "title": "File Path",
+      "type": "string"
+    },
+    "sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Sha256",
+      "type": "string"
+    },
+    "size_bytes": {
+      "exclusiveMinimum": 0,
+      "title": "Size Bytes",
+      "type": "integer"
+    },
+    "duration_frames": {
+      "exclusiveMinimum": 0,
+      "title": "Duration Frames",
+      "type": "integer"
+    },
+    "frame_rate": {
+      "$ref": "#/$defs/Rational"
+    },
+    "width": {
+      "exclusiveMinimum": 0,
+      "title": "Width",
+      "type": "integer"
+    },
+    "height": {
+      "exclusiveMinimum": 0,
+      "title": "Height",
+      "type": "integer"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "timeline_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Timeline Sha256",
+      "type": "string"
+    },
+    "renderer": {
+      "$ref": "#/$defs/RendererInfo"
+    },
+    "source_asset_ids": {
+      "items": {
+        "pattern": "^[a-z0-9][a-z0-9_-]{5,63}$",
+        "type": "string"
+      },
+      "minItems": 0,
+      "title": "Source Asset Ids",
+      "type": "array"
+    },
+    "style_profile": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/StyleProfileRef"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "clip_candidate_id": {
+      "anyOf": [
+        {
+          "pattern": "^[a-z0-9][a-z0-9_-]{5,63}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Clip Candidate Id"
+    },
+    "quality_report_id": {
+      "anyOf": [
+        {
+          "pattern": "^[a-z0-9][a-z0-9_-]{5,63}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Quality Report Id"
+    },
+    "is_preview": {
+      "default": false,
+      "title": "Is Preview",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "artifact_id",
+    "project_id",
+    "project_version",
+    "render_profile_id",
+    "job_id",
+    "file_path",
+    "sha256",
+    "size_bytes",
+    "duration_frames",
+    "frame_rate",
+    "width",
+    "height",
+    "created_at",
+    "timeline_sha256",
+    "renderer",
+    "source_asset_ids"
+  ],
+  "title": "RenderArtifact",
+  "type": "object"
+}

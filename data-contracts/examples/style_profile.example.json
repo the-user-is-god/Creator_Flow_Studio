@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "style_profile",
+  "profile_id": "style-fast-edu",
+  "name": "Fast educational shorts",
+  "description": "Tight cuts, bold captions.",
+  "source_reference_ids": [
+    "refan-0001"
+  ],
+  "channel_account_ids": [],
+  "canvas": {
+    "aspect_ratio": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "frame_rate": {
+      "num": 30,
+      "den": 1
+    }
+  },
+  "pacing": {
+    "shot_seconds_min": 1.0,
+    "shot_seconds_max": 3.5,
+    "hook_window_seconds": 2.0,
+    "max_silence_seconds": 0.6,
+    "remove_filler_words": false
+  },
+  "framing": {
+    "auto_reframe": true,
+    "layout": "full",
+    "subject_position_y": 0.4,
+    "face_tracking": true,
+    "speaker_aware": false,
+    "min_hold_seconds": 1.5
+  },
+  "captions": {
+    "enabled": true,
+    "font_family": "Inter",
+    "font_size_pct": 5.0,
+    "weight": "bold",
+    "color": "#FFFFFF",
+    "stroke_color": "#000000",
+    "stroke_px": 4,
+    "position": "lower_safe",
+    "max_words_per_line": 4,
+    "max_lines": 2,
+    "highlight": "current_word",
+    "highlight_color": "#FFD400",
+    "animation": "pop"
+  },
+  "transitions": {
+    "preferred": [
+      "cut"
+    ],
+    "frequency": "low",
+    "duration_frames": 6
+  },
+  "audio": {
+    "speech_priority": true,
+    "loudness_target_lufs": -16.0,
+    "music_level_db_below_speech": 18.0,
+    "ducking_depth_db": 12.0,
+    "ducking_attack_ms": 80,
+    "ducking_release_ms": 400,
+    "sfx_on_transitions": false
+  },
+  "graphics": {
+    "lower_thirds": false,
+    "callouts": false,
+    "progress_bar": false
+  },
+  "color": {
+    "treatment": "none",
+    "intensity": 1.0
+  },
+  "motion": {
+    "punch_in_zoom": false,
+    "zoom_max_scale": 1.15,
+    "zoom_events_per_minute": 0.0
+  },
+  "intro_outro": {
+    "intro_seconds_max": 1.0,
+    "outro_seconds": 0.0
+  },
+  "constraints": {
+    "avoid": [],
+    "max_effects_per_clip": 3
+  },
+  "field_provenance": {
+    "/pacing/shot_seconds_max": {
+      "source": "reference_analysis",
+      "confidence": 0.9,
+      "analysis_id": "refan-0001"
+    },
+    "/captions/highlight_color": {
+      "source": "user",
+      "confidence": 1.0
+    }
+  }
+}

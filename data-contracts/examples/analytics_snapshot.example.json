@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "analytics_snapshot",
+  "snapshot_id": "snap-0001",
+  "social_account_id": "acct-0000001",
+  "platform": "youtube",
+  "remote_post_id": "dQw4w9WgXcQ",
+  "published_content_id": "content-0001",
+  "observed_at": "2026-12-15T09:30:00Z",
+  "window": "7d",
+  "content_age_hours": 168.2,
+  "metrics": [
+    {
+      "platform_metric_name": "views",
+      "value": 1520.0,
+      "definition_id": "metric-yt-views-v2",
+      "normalized_name": "views",
+      "availability": "available"
+    },
+    {
+      "platform_metric_name": "averageViewPercentage",
+      "value": 61.2,
+      "unit": "percent",
+      "definition_id": "metric-yt-avp-v2",
+      "availability": "available"
+    }
+  ],
+  "api_source": "youtube_analytics_v2.reports.query",
+  "api_version": "v2",
+  "collection_status": "complete"
+}

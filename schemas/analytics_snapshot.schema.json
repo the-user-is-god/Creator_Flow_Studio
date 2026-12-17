@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.creatorflow.local/1.0.0/analytics_snapshot.schema.json",
+  "$defs": {
+    "MetricValue": {
+      "additionalProperties": false,
+      "properties": {
+        "platform_metric_name": {
+          "title": "Platform Metric Name",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "definition_id": {
+          "pattern": "^[a-z0-9][a-z0-9_-]{5,63}$",
+          "title": "Definition Id",
+          "type": "string"
+        },
+        "normalized_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Normalized Name"
+        },
+        "availability": {
+          "default": "available",
+          "enum": [
+            "available",
+            "unavailable",
+            "restricted"
+          ],
+          "title": "Availability",
+          "type": "string"
+        }
+      },
+      "required": [
+        "platform_metric_name",
+        "value",
+        "definition_id"
+      ],
+      "title": "MetricValue",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "kind": {
+      "const": "analytics_snapshot",
+      "default": "analytics_snapshot",
+      "title": "Kind",
+      "type": "string"
+    },
+    "snapshot_id": {
+      "pattern": "^[a-z0-9][a-z0-9_-]{5,63}$",
+      "title": "Snapshot Id",
+      "type": "string"
+    },
+    "social_account_id": {
+      "pattern": "^[a-z0-9][a-z0-9_-]{5,63}$",
+      "title": "Social Account Id",
+      "type": "string"
+    },
+    "platform": {
+      "enum": [
+        "youtube",
+        "instagram",
+        "facebook",
+        "tiktok"
+      ],
+      "title": "Platform",
+      "type": "string"
+    },
+    "remote_post_id": {
+      "title": "Remote Post Id",
+      "type": "string"
+    },
+    "published_content_id": {
+      "anyOf": [
+        {
+          "pattern": "^[a-z0-9][a-z0-9_-]{5,63}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Published Content Id"
+    },
+    "observed_at": {
+      "format": "date-time",
+      "title": "Observed At",
+      "type": "string"
+    },
+    "window": {
+      "enum": [
+        "1d",
+        "7d",
+        "28d",
+        "lifetime",
+        "custom"
+      ],
+      "title": "Window",
+      "type": "string"
+    },
+    "content_age_hours": {
+      "minimum": 0,
+      "title": "Content Age Hours",
+      "type": "number"
+    },
+    "metrics": {
+      "items": {
+        "$ref": "#/$defs/MetricValue"
+      },
+      "minItems": 1,
+      "title": "Metrics",
+      "type": "array"
+    },
+    "api_source": {
+      "title": "Api Source",
+      "type": "string"
+    },
+    "api_version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Api Version"
+    },
+    "collection_status": {
+      "enum": [
+        "complete",
+        "partial",
+        "failed"
+      ],
+      "title": "Collection Status",
+      "type": "string"
+    },
+    "missing_reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Missing Reason"
+    }
+  },
+  "required": [
+    "snapshot_id",
+    "social_account_id",
+    "platform",
+    "remote_post_id",
+    "observed_at",
+    "window",
+    "content_age_hours",
+    "metrics",
+    "api_source",
+    "collection_status"
+  ],
+  "title": "AnalyticsSnapshot",
+  "type": "object"
+}

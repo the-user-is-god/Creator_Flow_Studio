@@ -1,0 +1,90 @@
+{
+  "0002": [
+    "job_links",
+    "automation_policies",
+    "jobs"
+  ],
+  "0003": [
+    "media_assets",
+    "media_probes",
+    "media_thumbnails",
+    "media_proxies",
+    "media_fingerprints",
+    "media_source_references",
+    "content_items"
+  ],
+  "0004": [
+    "ai_provider_configs",
+    "ai_model_configs",
+    "ai_model_capabilities",
+    "ai_task_routing",
+    "ai_usage_records"
+  ],
+  "0005": [
+    "analysis_runs",
+    "transcripts",
+    "transcript_segments",
+    "speakers",
+    "shots",
+    "scenes",
+    "audio_analyses",
+    "visual_features"
+  ],
+  "0006": [
+    "style_profiles",
+    "style_profile_versions",
+    "reference_analyses",
+    "style_references",
+    "style_observations",
+    "style_profile_changes"
+  ],
+  "0007": [
+    "clip_analyses",
+    "clip_candidates",
+    "clip_scores",
+    "clip_selections"
+  ],
+  "0008": [
+    "render_profiles",
+    "edit_projects",
+    "edit_project_versions",
+    "project_asset_usage",
+    "edit_decisions",
+    "render_artifacts",
+    "quality_reports",
+    "clip_renders"
+  ],
+  "0009": [
+    "developer_app_configs",
+    "social_accounts",
+    "social_account_capabilities",
+    "oauth_connections",
+    "oauth_states",
+    "credentials"
+  ],
+  "0010": [
+    "publishing_jobs",
+    "publishing_attempts",
+    "publishing_results",
+    "published_contents",
+    "schedules"
+  ],
+  "0011": [
+    "analytics_metric_definitions",
+    "analytics_snapshots",
+    "analytics_snapshot_metrics",
+    "content_performance_features",
+    "channel_baselines",
+    "content_cohorts",
+    "content_cohort_members",
+    "recommendations",
+    "recommendation_evidence",
+    "recommendation_feedback",
+    "experiments",
+    "experiment_observations"
+  ],
+  "0012": [
+    "users",
+    "legacy_import_records"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "publishing_request",
+  "request_id": "pubreq-0001",
+  "render_artifact_id": "art-0001",
+  "social_account_id": "acct-0000001",
+  "platform": "youtube",
+  "metadata": {
+    "title": "Most people get this wrong",
+    "description": "…",
+    "hashtags": [
+      "#shorts"
+    ],
+    "privacy": "private",
+    "contains_synthetic_media": true,
+    "paid_product_placement": false
+  },
+  "idempotency_key": "pub:art-0001:acct-0000001:v1:0123456789",
+  "metadata_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+  "approval_required": true
+}

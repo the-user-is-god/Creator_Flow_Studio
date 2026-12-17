@@ -1,0 +1,217 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.creatorflow.local/1.0.0/recommendation.schema.json",
+  "$defs": {
+    "ExperimentSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "hypothesis": {
+          "maxLength": 500,
+          "title": "Hypothesis",
+          "type": "string"
+        },
+        "change": {
+          "maxLength": 500,
+          "title": "Change",
+          "type": "string"
+        },
+        "primary_metric": {
+          "title": "Primary Metric",
+          "type": "string"
+        },
+        "metric_window": {
+          "enum": [
+            "1d",
+            "7d",
+            "28d"
+          ],
+          "title": "Metric Window",
+          "type": "string"
+        },
+        "min_posts_per_arm": {
+          "maximum": 100,
+          "minimum": 2,
+          "title": "Min Posts Per Arm",
+          "type": "integer"
+        },
+        "comparison": {
+          "enum": [
+            "same_account_alternating",
+            "same_account_before_after"
+          ],
+          "title": "Comparison",
+          "type": "string"
+        }
+      },
+      "required": [
+        "hypothesis",
+        "change",
+        "primary_metric",
+        "metric_window",
+        "min_posts_per_arm",
+        "comparison"
+      ],
+      "title": "ExperimentSpec",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "kind": {
+      "const": "recommendation",
+      "default": "recommendation",
+      "title": "Kind",
+      "type": "string"
+    },
+    "recommendation_id": {
+      "pattern": "^[a-z0-9][a-z0-9_-]{5,63}$",
+      "title": "Recommendation Id",
+      "type": "string"
+    },
+    "social_account_id": {
+      "pattern": "^[a-z0-9][a-z0-9_-]{5,63}$",
+      "title": "Social Account Id",
+      "type": "string"
+    },
+    "platform": {
+      "enum": [
+        "youtube",
+        "instagram",
+        "facebook",
+        "tiktok"
+      ],
+      "title": "Platform",
+      "type": "string"
+    },
+    "category": {
+      "enum": [
+        "topic",
+        "hook",
+        "title",
+        "description",
+        "hashtags",
+        "duration",
+        "editing_style",
+        "publish_time",
+        "format"
+      ],
+      "title": "Category",
+      "type": "string"
+    },
+    "statement": {
+      "maxLength": 600,
+      "title": "Statement",
+      "type": "string"
+    },
+    "reasoning": {
+      "maxLength": 2000,
+      "title": "Reasoning",
+      "type": "string"
+    },
+    "evidence_ids": {
+      "items": {
+        "pattern": "^[a-z0-9][a-z0-9_-]{5,63}$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Evidence Ids",
+      "type": "array"
+    },
+    "sample_size": {
+      "minimum": 0,
+      "title": "Sample Size",
+      "type": "integer"
+    },
+    "comparison_group": {
+      "maxLength": 300,
+      "title": "Comparison Group",
+      "type": "string"
+    },
+    "confidence": {
+      "enum": [
+        "low",
+        "low_medium",
+        "medium",
+        "high"
+      ],
+      "title": "Confidence",
+      "type": "string"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Limitations",
+      "type": "array"
+    },
+    "trade_offs": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Trade Offs",
+      "type": "array"
+    },
+    "evidence_type": {
+      "default": "correlational",
+      "enum": [
+        "correlational",
+        "experimental"
+      ],
+      "title": "Evidence Type",
+      "type": "string"
+    },
+    "suggested_experiment": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ExperimentSpec"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "status": {
+      "default": "proposed",
+      "enum": [
+        "proposed",
+        "accepted",
+        "rejected",
+        "edited",
+        "ignored",
+        "testing",
+        "evaluated"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "recommendation_id",
+    "social_account_id",
+    "platform",
+    "category",
+    "statement",
+    "reasoning",
+    "evidence_ids",
+    "sample_size",
+    "comparison_group",
+    "confidence",
+    "limitations",
+    "created_at"
+  ],
+  "title": "Recommendation",
+  "type": "object"
+}

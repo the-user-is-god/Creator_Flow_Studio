@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.creatorflow.local/1.0.0/developer_app_config.schema.json",
+  "additionalProperties": false,
+  "description": "Layer 1. Non-secret metadata about the customer's own registered developer app (BYO mode).",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "kind": {
+      "const": "developer_app_config",
+      "default": "developer_app_config",
+      "title": "Kind",
+      "type": "string"
+    },
+    "config_id": {
+      "pattern": "^[a-z0-9][a-z0-9_-]{5,63}$",
+      "title": "Config Id",
+      "type": "string"
+    },
+    "platform": {
+      "enum": [
+        "youtube",
+        "instagram",
+        "facebook",
+        "tiktok"
+      ],
+      "title": "Platform",
+      "type": "string"
+    },
+    "integration_mode": {
+      "const": "byo",
+      "default": "byo",
+      "title": "Integration Mode",
+      "type": "string"
+    },
+    "client_id": {
+      "maxLength": 256,
+      "minLength": 3,
+      "title": "Client Id",
+      "type": "string"
+    },
+    "app_id": {
+      "anyOf": [
+        {
+          "maxLength": 64,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "App Id"
+    },
+    "client_secret_vault_ref": {
+      "anyOf": [
+        {
+          "pattern": "^cfs:[a-z0-9_.-]{3,64}/[a-z0-9_.:-]{3,128}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Client Secret Vault Ref"
+    },
+    "redirect_uri": {
+      "maxLength": 500,
+      "title": "Redirect Uri",
+      "type": "string"
+    },
+    "redirect_kind": {
+      "enum": [
+        "loopback",
+        "custom_scheme",
+        "https_registered"
+      ],
+      "title": "Redirect Kind",
+      "type": "string"
+    },
+    "pkce": {
+      "enum": [
+        "required",
+        "supported",
+        "unsupported"
+      ],
+      "title": "Pkce",
+      "type": "string"
+    },
+    "pkce_challenge_encoding": {
+      "default": "base64url_sha256",
+      "enum": [
+        "base64url_sha256",
+        "hex_sha256",
+        "none"
+      ],
+      "title": "Pkce Challenge Encoding",
+      "type": "string"
+    },
+    "configured_scopes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Configured Scopes",
+      "type": "array"
+    },
+    "verification_status": {
+      "default": "unknown",
+      "enum": [
+        "unverified",
+        "testing_mode",
+        "in_review",
+        "verified",
+        "unknown"
+      ],
+      "title": "Verification Status",
+      "type": "string"
+    },
+    "api_products": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Api Products",
+      "type": "array"
+    },
+    "version": {
+      "default": 1,
+      "minimum": 1,
+      "title": "Version",
+      "type": "integer"
+    },
+    "updated_at": {
+      "format": "date-time",
+      "title": "Updated At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "config_id",
+    "platform",
+    "client_id",
+    "redirect_uri",
+    "redirect_kind",
+    "pkce",
+    "updated_at"
+  ],
+  "title": "DeveloperAppConfig",
+  "type": "object"
+}

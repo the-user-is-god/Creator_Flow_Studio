@@ -1,0 +1,272 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.creatorflow.local/1.0.0/clip_candidate.schema.json",
+  "$defs": {
+    "ClipScore": {
+      "additionalProperties": false,
+      "description": "One transparent component of a candidate's ranking.",
+      "properties": {
+        "dimension": {
+          "enum": [
+            "hook_strength",
+            "context_completeness",
+            "payoff",
+            "information_value",
+            "emotional_interest",
+            "visual_activity",
+            "audio_clarity",
+            "transcript_clarity",
+            "duration_suitability",
+            "channel_history"
+          ],
+          "title": "Dimension",
+          "type": "string"
+        },
+        "value": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Value",
+          "type": "number"
+        },
+        "weight": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Weight",
+          "type": "number"
+        },
+        "method": {
+          "enum": [
+            "heuristic",
+            "model",
+            "measured",
+            "historical"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "confidence": {
+          "default": 0.5,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "rationale": {
+          "default": "",
+          "maxLength": 500,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 10,
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "dimension",
+        "value",
+        "weight",
+        "method"
+      ],
+      "title": "ClipScore",
+      "type": "object"
+    },
+    "PlatformFit": {
+      "additionalProperties": false,
+      "properties": {
+        "platform": {
+          "enum": [
+            "youtube",
+            "instagram",
+            "tiktok",
+            "facebook",
+            "generic"
+          ],
+          "title": "Platform",
+          "type": "string"
+        },
+        "fits": {
+          "title": "Fits",
+          "type": "boolean"
+        },
+        "reason": {
+          "default": "",
+          "maxLength": 200,
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "platform",
+        "fits"
+      ],
+      "title": "PlatformFit",
+      "type": "object"
+    },
+    "RationalTime": {
+      "additionalProperties": false,
+      "description": "Exact time: ``value / scale`` seconds. ``scale`` defaults to 90000 (MPEG timebase).",
+      "properties": {
+        "value": {
+          "minimum": 0,
+          "title": "Value",
+          "type": "integer"
+        },
+        "scale": {
+          "default": 90000,
+          "exclusiveMinimum": 0,
+          "title": "Scale",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "title": "RationalTime",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "kind": {
+      "const": "clip_candidate",
+      "default": "clip_candidate",
+      "title": "Kind",
+      "type": "string"
+    },
+    "candidate_id": {
+      "pattern": "^[a-z0-9][a-z0-9_-]{5,63}$",
+      "title": "Candidate Id",
+      "type": "string"
+    },
+    "analysis_id": {
+      "pattern": "^[a-z0-9][a-z0-9_-]{5,63}$",
+      "title": "Analysis Id",
+      "type": "string"
+    },
+    "source_asset_id": {
+      "pattern": "^[a-z0-9][a-z0-9_-]{5,63}$",
+      "title": "Source Asset Id",
+      "type": "string"
+    },
+    "source_start": {
+      "$ref": "#/$defs/RationalTime"
+    },
+    "source_end": {
+      "$ref": "#/$defs/RationalTime"
+    },
+    "transcript_segment_range": {
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "integer"
+        }
+      ],
+      "title": "Transcript Segment Range",
+      "type": "array"
+    },
+    "starts_on_sentence_boundary": {
+      "title": "Starts On Sentence Boundary",
+      "type": "boolean"
+    },
+    "ends_on_sentence_boundary": {
+      "title": "Ends On Sentence Boundary",
+      "type": "boolean"
+    },
+    "title": {
+      "maxLength": 100,
+      "title": "Title",
+      "type": "string"
+    },
+    "hook_text": {
+      "default": "",
+      "maxLength": 300,
+      "title": "Hook Text",
+      "type": "string"
+    },
+    "scores": {
+      "items": {
+        "$ref": "#/$defs/ClipScore"
+      },
+      "minItems": 1,
+      "title": "Scores",
+      "type": "array"
+    },
+    "total_score": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Total Score",
+      "type": "number"
+    },
+    "rank": {
+      "minimum": 1,
+      "title": "Rank",
+      "type": "integer"
+    },
+    "status": {
+      "default": "proposed",
+      "enum": [
+        "proposed",
+        "selected",
+        "rejected",
+        "rendered"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "user_adjusted_bounds": {
+      "default": false,
+      "title": "User Adjusted Bounds",
+      "type": "boolean"
+    },
+    "platform_fit": {
+      "items": {
+        "$ref": "#/$defs/PlatformFit"
+      },
+      "title": "Platform Fit",
+      "type": "array"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "notes": {
+      "default": "",
+      "maxLength": 1000,
+      "title": "Notes",
+      "type": "string"
+    }
+  },
+  "required": [
+    "candidate_id",
+    "analysis_id",
+    "source_asset_id",
+    "source_start",
+    "source_end",
+    "transcript_segment_range",
+    "starts_on_sentence_boundary",
+    "ends_on_sentence_boundary",
+    "title",
+    "scores",
+    "total_score",
+    "rank",
+    "created_at"
+  ],
+  "title": "ClipCandidate",
+  "type": "object"
+}

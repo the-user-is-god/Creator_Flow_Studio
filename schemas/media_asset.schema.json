@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.creatorflow.local/1.0.0/media_asset.schema.json",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "kind": {
+      "const": "media_asset",
+      "default": "media_asset",
+      "title": "Kind",
+      "type": "string"
+    },
+    "asset_id": {
+      "pattern": "^[a-z0-9][a-z0-9_-]{5,63}$",
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "media_kind": {
+      "enum": [
+        "video",
+        "audio",
+        "image",
+        "subtitle",
+        "other"
+      ],
+      "title": "Media Kind",
+      "type": "string"
+    },
+    "role": {
+      "enum": [
+        "source",
+        "reference",
+        "generated",
+        "clip",
+        "export",
+        "thumbnail",
+        "proxy",
+        "b_roll",
+        "music",
+        "sfx"
+      ],
+      "title": "Role",
+      "type": "string"
+    },
+    "file_path": {
+      "title": "File Path",
+      "type": "string"
+    },
+    "sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Sha256",
+      "type": "string"
+    },
+    "size_bytes": {
+      "minimum": 0,
+      "title": "Size Bytes",
+      "type": "integer"
+    },
+    "original_filename": {
+      "maxLength": 500,
+      "title": "Original Filename",
+      "type": "string"
+    },
+    "imported_at": {
+      "format": "date-time",
+      "title": "Imported At",
+      "type": "string"
+    },
+    "immutable": {
+      "default": true,
+      "title": "Immutable",
+      "type": "boolean"
+    },
+    "probe_id": {
+      "anyOf": [
+        {
+          "pattern": "^[a-z0-9][a-z0-9_-]{5,63}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Probe Id"
+    },
+    "parent_asset_id": {
+      "anyOf": [
+        {
+          "pattern": "^[a-z0-9][a-z0-9_-]{5,63}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Parent Asset Id"
+    },
+    "rights_declared": {
+      "default": false,
+      "title": "Rights Declared",
+      "type": "boolean"
+    },
+    "tags": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 50,
+      "title": "Tags",
+      "type": "array"
+    }
+  },
+  "required": [
+    "asset_id",
+    "media_kind",
+    "role",
+    "file_path",
+    "sha256",
+    "size_bytes",
+    "original_filename",
+    "imported_at"
+  ],
+  "title": "MediaAssetMeta",
+  "type": "object"
+}

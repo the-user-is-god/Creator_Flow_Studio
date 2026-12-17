@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.creatorflow.local/1.0.0/edit_decision.schema.json",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "kind": {
+      "const": "edit_decision",
+      "default": "edit_decision",
+      "title": "Kind",
+      "type": "string"
+    },
+    "decision_id": {
+      "pattern": "^[a-z0-9][a-z0-9_-]{5,63}$",
+      "title": "Decision Id",
+      "type": "string"
+    },
+    "type": {
+      "enum": [
+        "select_moment",
+        "trim",
+        "cut",
+        "reframe",
+        "caption",
+        "transition",
+        "overlay",
+        "audio",
+        "broll",
+        "color",
+        "layout"
+      ],
+      "title": "Type",
+      "type": "string"
+    },
+    "source": {
+      "enum": [
+        "ai",
+        "rule",
+        "user",
+        "style_profile"
+      ],
+      "title": "Source",
+      "type": "string"
+    },
+    "clip_ids": {
+      "items": {
+        "pattern": "^[a-z0-9][a-z0-9_-]{5,63}$",
+        "type": "string"
+      },
+      "title": "Clip Ids",
+      "type": "array"
+    },
+    "rationale": {
+      "maxLength": 1000,
+      "title": "Rationale",
+      "type": "string"
+    },
+    "confidence": {
+      "default": 1.0,
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "evidence": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 20,
+      "title": "Evidence",
+      "type": "array"
+    },
+    "ai_usage_record_id": {
+      "anyOf": [
+        {
+          "pattern": "^[a-z0-9][a-z0-9_-]{5,63}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ai Usage Record Id"
+    }
+  },
+  "required": [
+    "decision_id",
+    "type",
+    "source",
+    "rationale"
+  ],
+  "title": "EditDecision",
+  "type": "object"
+}

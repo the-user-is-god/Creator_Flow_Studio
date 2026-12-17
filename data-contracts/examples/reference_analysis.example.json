@@ -1,0 +1,149 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "reference_analysis",
+  "analysis_id": "refan-0001",
+  "asset_id": "asset-ref-0001",
+  "analyzed_at": "2026-12-15T09:30:00Z",
+  "tools": [
+    "ffprobe 6.1.1",
+    "pyscenedetect 0.6"
+  ],
+  "external_services_used": [],
+  "duration_seconds": 42.0,
+  "aspect_ratio": {
+    "status": "measured",
+    "confidence": 1.0,
+    "observations": [],
+    "value": "9:16"
+  },
+  "average_shot_seconds": {
+    "status": "measured",
+    "confidence": 0.9,
+    "observations": [],
+    "value": 2.1,
+    "unit": "s"
+  },
+  "cuts_per_minute": {
+    "status": "measured",
+    "confidence": 0.85,
+    "observations": [],
+    "value": 28.0,
+    "unit": "1/min"
+  },
+  "hook_duration_seconds": {
+    "status": "estimated",
+    "confidence": 0.6,
+    "observations": [],
+    "value": 2.5,
+    "unit": "s"
+  },
+  "zoom_events_per_minute": {
+    "status": "estimated",
+    "confidence": 0.5,
+    "observations": [],
+    "value": 6.0,
+    "unit": "1/min"
+  },
+  "zoom_intensity": {
+    "status": "estimated",
+    "confidence": 0.4,
+    "observations": [],
+    "value": 0.12
+  },
+  "face_vertical_position": {
+    "status": "estimated",
+    "confidence": 0.7,
+    "observations": [],
+    "value": 0.38
+  },
+  "caption_present": {
+    "status": "measured",
+    "confidence": 0.95,
+    "observations": [],
+    "value": true
+  },
+  "caption_position": {
+    "status": "estimated",
+    "confidence": 0.7,
+    "observations": [],
+    "value": "lower_safe"
+  },
+  "caption_words_per_minute": {
+    "status": "estimated",
+    "confidence": 0.6,
+    "observations": [],
+    "value": 150.0,
+    "unit": "wpm"
+  },
+  "keyword_highlighting": {
+    "status": "estimated",
+    "confidence": 0.6,
+    "observations": [],
+    "value": true
+  },
+  "text_overlay_ratio": {
+    "status": "estimated",
+    "confidence": 0.4,
+    "observations": [],
+    "value": 0.1
+  },
+  "b_roll_ratio": {
+    "status": "estimated",
+    "confidence": 0.4,
+    "observations": [],
+    "value": 0.2
+  },
+  "music_present": {
+    "status": "estimated",
+    "confidence": 0.8,
+    "observations": [],
+    "value": true
+  },
+  "music_to_speech_db": {
+    "status": "estimated",
+    "confidence": 0.5,
+    "observations": [],
+    "value": -18.0,
+    "unit": "dB"
+  },
+  "ducking_detected": {
+    "status": "estimated",
+    "confidence": 0.5,
+    "observations": [],
+    "value": true
+  },
+  "integrated_loudness_lufs": {
+    "status": "measured",
+    "confidence": 0.95,
+    "observations": [],
+    "value": -14.2,
+    "unit": "LUFS"
+  },
+  "mean_luma": {
+    "status": "measured",
+    "confidence": 0.9,
+    "observations": [],
+    "value": 0.46
+  },
+  "contrast": {
+    "status": "measured",
+    "confidence": 0.9,
+    "observations": [],
+    "value": 0.31
+  },
+  "dominant_colors": [
+    "#1B1B1F",
+    "#F4C20D"
+  ],
+  "outro_seconds": {
+    "status": "unknown",
+    "confidence": 0.0,
+    "observations": []
+  },
+  "not_observable": [
+    "original editing layers",
+    "exact transition parameters",
+    "source footage identity",
+    "licensed music identity"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "recommendation",
+  "recommendation_id": "rec-0001",
+  "social_account_id": "acct-0000001",
+  "platform": "youtube",
+  "category": "hook",
+  "statement": "Among 18 comparable Shorts in the last 90 days, question-led openings had a higher median 7-day view count than statement-led openings.",
+  "reasoning": "Median 7-day views 2,100 vs 1,450; interval includes zero effect, so the difference is suggestive only.",
+  "evidence_ids": [
+    "ev-0001"
+  ],
+  "sample_size": 18,
+  "comparison_group": "Shorts, 20–45 s, same account, last 90 days",
+  "confidence": "low_medium",
+  "limitations": [
+    "Small sample (9 vs 9).",
+    "Topics were not balanced between groups.",
+    "Correlation only."
+  ],
+  "trade_offs": [
+    "Question hooks may lower average view percentage."
+  ],
+  "evidence_type": "correlational",
+  "suggested_experiment": {
+    "hypothesis": "Question-led openings raise 7-day views.",
+    "change": "Open the next comparable Shorts with a question.",
+    "primary_metric": "views",
+    "metric_window": "7d",
+    "min_posts_per_arm": 3,
+    "comparison": "same_account_alternating"
+  },
+  "status": "proposed",
+  "created_at": "2026-12-15T09:30:00Z"
+}

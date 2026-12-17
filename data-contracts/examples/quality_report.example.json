@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "quality_report",
+  "report_id": "qr-0001",
+  "artifact_id": "art-0001",
+  "created_at": "2026-12-15T09:30:00Z",
+  "tools": [
+    "ffprobe 6.1.1",
+    "ffmpeg 6.1.1"
+  ],
+  "checks": [
+    {
+      "check_id": "file_exists",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "check_id": "readable",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "check_id": "duration",
+      "status": "pass",
+      "measured": 15.0,
+      "expected": 15.0,
+      "tolerance": 0.1,
+      "message": ""
+    },
+    {
+      "check_id": "resolution",
+      "status": "pass",
+      "measured": "1080x1920",
+      "expected": "1080x1920",
+      "message": ""
+    },
+    {
+      "check_id": "audio_present",
+      "status": "pass",
+      "message": ""
+    },
+    {
+      "check_id": "not_black",
+      "status": "pass",
+      "measured": 0.46,
+      "message": ""
+    },
+    {
+      "check_id": "caption_bounds",
+      "status": "warn",
+      "message": "Caption box within 2% of safe-area edge on 1 frame."
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.creatorflow.local/1.0.0/recommendation_evidence.schema.json",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "kind": {
+      "const": "recommendation_evidence",
+      "default": "recommendation_evidence",
+      "title": "Kind",
+      "type": "string"
+    },
+    "evidence_id": {
+      "pattern": "^[a-z0-9][a-z0-9_-]{5,63}$",
+      "title": "Evidence Id",
+      "type": "string"
+    },
+    "evidence_type": {
+      "enum": [
+        "cohort_comparison",
+        "baseline_deviation",
+        "example_content",
+        "experiment_result"
+      ],
+      "title": "Evidence Type",
+      "type": "string"
+    },
+    "platform": {
+      "enum": [
+        "youtube",
+        "instagram",
+        "facebook",
+        "tiktok"
+      ],
+      "title": "Platform",
+      "type": "string"
+    },
+    "metric_name": {
+      "title": "Metric Name",
+      "type": "string"
+    },
+    "window": {
+      "enum": [
+        "1d",
+        "7d",
+        "28d",
+        "lifetime"
+      ],
+      "title": "Window",
+      "type": "string"
+    },
+    "group_a": {
+      "maxLength": 200,
+      "title": "Group A",
+      "type": "string"
+    },
+    "group_b": {
+      "anyOf": [
+        {
+          "maxLength": 200,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Group B"
+    },
+    "n_a": {
+      "minimum": 0,
+      "title": "N A",
+      "type": "integer"
+    },
+    "n_b": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "N B"
+    },
+    "statistic": {
+      "default": "median",
+      "enum": [
+        "median",
+        "mean",
+        "rate"
+      ],
+      "title": "Statistic",
+      "type": "string"
+    },
+    "value_a": {
+      "title": "Value A",
+      "type": "number"
+    },
+    "value_b": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Value B"
+    },
+    "interval_low": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Interval Low"
+    },
+    "interval_high": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Interval High"
+    },
+    "date_range_start": {
+      "format": "date-time",
+      "title": "Date Range Start",
+      "type": "string"
+    },
+    "date_range_end": {
+      "format": "date-time",
+      "title": "Date Range End",
+      "type": "string"
+    },
+    "content_ids": {
+      "items": {
+        "pattern": "^[a-z0-9][a-z0-9_-]{5,63}$",
+        "type": "string"
+      },
+      "maxItems": 50,
+      "title": "Content Ids",
+      "type": "array"
+    },
+    "excluded_outliers": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Excluded Outliers",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "evidence_id",
+    "evidence_type",
+    "platform",
+    "metric_name",
+    "window",
+    "group_a",
+    "n_a",
+    "value_a",
+    "date_range_start",
+    "date_range_end"
+  ],
+  "title": "RecommendationEvidence",
+  "type": "object"
+}
